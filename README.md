@@ -43,7 +43,7 @@ Each session folder has a `README.md` (the teaching material) and an
 
 ## Setup (do this before the workshop if you can)
 
-You need **Python 3.10+**, **git**, and a free **GitHub account**.
+You need **Python 3.14+**, **git**, and a free **GitHub account**.
 
 ```bash
 # 1. Fork this repo on GitHub (button, top-right), then clone YOUR fork:
