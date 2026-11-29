@@ -67,6 +67,10 @@ jobs:                     # WHAT it runs (jobs run in parallel)
       - run: pytest
 ```
 
+The real file has a third job, `site`, which builds this handbook to check that
+a change does not break it. It is left out above to keep the excerpt short, and
+it follows the same pattern: check out, set up Python, install, run.
+
 Vocabulary that unlocks the whole file:
 
 | Term | Meaning |

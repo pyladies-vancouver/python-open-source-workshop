@@ -45,6 +45,18 @@ Each session folder has a `README.md` (the teaching material) and an
 
 You need **Python 3.14+**, **git**, and a free **GitHub account**.
 
+Check your Python with `python --version`. The Python that ships with your
+operating system is often older than 3.14, and the install step below refuses
+to run on an older one. To get a current Python:
+
+- **Any system:** download the installer from <https://www.python.org/downloads/>.
+- **With [uv](https://docs.astral.sh/uv/):** run `uv python install 3.14`, then
+  create the virtual environment in step 2 with `uv venv --python 3.14`.
+- **macOS with Homebrew:** `brew install python@3.14`.
+
+Installing a new Python does not replace or break the one your system came
+with: the two live side by side.
+
 ```bash
 # 1. Fork this repo on GitHub (button, top-right), then clone YOUR fork:
 git clone https://github.com/YOUR-USERNAME/python-open-source-workshop.git
@@ -116,9 +128,12 @@ source directory.
 [`docs.yml`](https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/.github/workflows/docs.yml) workflow builds and publishes the site
 to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 
-1. Edit `mkdocs.yml` and point `site_url` (the default address inside the
-   `!ENV` tag) and `repo_url` at your own GitHub org/username (also update the
-   clone URLs in this README).
+1. If you run this workshop under your own GitHub org or username, replace
+   `pyladies-vancouver` with it: in `mkdocs.yml` (`site_url`, the default
+   address inside the `!ENV` tag, plus `repo_url` and the footer links), in the
+   links to this repository in this README, and in the `upstream` URLs in
+   Session 3. Leave the attribution line under [License](#license) as it is:
+   it credits the original workshop.
 2. Push to `main` so the workflow runs once (or trigger it from the **Actions**
    tab).
 3. In **Settings → Pages**, set the source to **Deploy from a branch →
@@ -126,14 +141,17 @@ to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 
 Your handbook then lives at
 `https://YOUR-ORG.github.io/python-open-source-workshop/`. You can also deploy
-by hand anytime with `python scripts/build_site.py gh-deploy`.
+by hand anytime with `python scripts/build_site.py gh-deploy --force --strict`.
+Keep `--strict`: without it, a machine that is missing Cairo publishes the site
+without its link-preview cards instead of stopping.
 
-**Deploying to Netlify, with deploy previews.** The repo also carries a
+**Deploy previews on Netlify.** GitHub Pages is the handbook's home. The repo
+also carries a
 [`netlify.toml`](https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/netlify.toml),
-so Netlify can build the same site and add a preview of the rendered handbook
-to every pull request. One-time setup: in Netlify, add a new site from this
-GitHub repository and leave the build command and publish directory empty.
-`netlify.toml` supplies both, along with the Python version.
+so that Netlify can add a preview of the rendered handbook to every pull
+request. One-time setup: in Netlify, add a new site from this GitHub repository
+and leave the build command and publish directory empty. `netlify.toml`
+supplies both, along with the Python version.
 
 ## License
 

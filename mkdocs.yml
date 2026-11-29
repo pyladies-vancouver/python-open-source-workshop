@@ -29,9 +29,9 @@ copyright: >-
 
 # Update these to your GitHub org/user once the repo is pushed.
 #
-# `site_url` defaults to the GitHub Pages address. A host that serves the site
-# somewhere else sets the SITE_URL environment variable instead (netlify.toml
-# does, for the Netlify site and its deploy previews), so the canonical link
+# `site_url` defaults to the GitHub Pages address, the handbook's home. A build
+# that is served somewhere else sets the SITE_URL environment variable instead
+# (netlify.toml does, for pull request deploy previews), so the canonical link
 # and the social-card image URLs point at the address the page is served from.
 # The default only applies when SITE_URL is unset: a SITE_URL that is set but
 # empty builds a site with no canonical link or card images, so never pass an
@@ -140,9 +140,13 @@ nav:
   - Contributing: CONTRIBUTING.md
   - Code of Conduct: CODE_OF_CONDUCT.md
 
-# A few session pages link to code files (pyproject.toml, ci.yml, ...) that are
-# not site pages. Those links work when browsing on GitHub; on the site they're
-# reported but never fail the build.
+# Link checking. The site is always built with --strict (in CI on every pull
+# request, on Netlify, and when publishing), which turns warnings into errors.
+#
+# So a relative link to a file that is not a site page (pyproject.toml,
+# ci.yml, ...) FAILS the build, even though it works when browsing on GitHub.
+# Link to such files by their full GitHub URL instead, as the session pages do.
+# The two `info` settings below are only reported and never fail the build.
 validation:
   absolute_links: info
   unrecognized_links: info

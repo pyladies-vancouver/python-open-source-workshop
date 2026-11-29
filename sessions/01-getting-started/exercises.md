@@ -16,7 +16,9 @@ python --version      # expect Python 3.14 or higher
 git --version         # expect any recent version
 ```
 
-If either is missing, flag a facilitator. Also make sure you're **logged in to
+If either is missing, or your Python is older than 3.14, flag a facilitator.
+The [Setup section of the README](../../README.md#setup-do-this-before-the-workshop-if-you-can)
+lists ways to install a current Python. Also make sure you're **logged in to
 GitHub** in your browser.
 
 **Checkpoint:** you can see version numbers for both Python and git.

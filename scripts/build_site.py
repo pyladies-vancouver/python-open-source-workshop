@@ -11,7 +11,8 @@ Usage:
     python scripts/build_site.py            # just sync site-src/
     python scripts/build_site.py serve      # sync, then `mkdocs serve`
     python scripts/build_site.py build      # sync, then `mkdocs build`
-    python scripts/build_site.py gh-deploy --force   # sync, then deploy
+    python scripts/build_site.py build --strict      # ... failing on warnings
+    python scripts/build_site.py gh-deploy --force --strict   # sync, then deploy
 
 Any arguments are passed straight through to ``mkdocs``.
 """

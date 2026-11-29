@@ -12,14 +12,61 @@ the short labels.
 
 from __future__ import annotations
 
+import html
 import re
 
-# A "# Heading" that is the first non-blank line of the page. Anchoring to the
-# start keeps a "# comment" inside a later code block from being mistaken for
-# the title on a page that has no top-level heading.
-FIRST_HEADING = re.compile(r"\A\s*# +(.+?)[ \t]*$", re.MULTILINE)
+from mkdocs.plugins import event_priority
+
+# A "# Heading" that is the first non-blank line of the page. Blank lines may
+# come first, and the heading may be indented by up to three spaces (four or
+# more would make it a code block). Anchoring to the start keeps a "# comment"
+# inside a later code block from being mistaken for the title on a page that
+# has no top-level heading.
+FIRST_HEADING = re.compile(r"\A(?:[ \t]*\n)* {0,3}# +(.+?)[ \t]*$", re.MULTILINE)
+
+CODE_SPAN = re.compile(r"(`+[^`]*`+)")
+ATTR_LIST = re.compile(r"\s*\{[^{}]*\}\s*$")  # "# Title { #custom-id }"
+CLOSING_HASHES = re.compile(r"\s+#+\s*$")  # "# Title #"
+LINK_OR_IMAGE = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")  # keep the link text
+HTML_TAG = re.compile(r"</?[A-Za-z][^>]*>")
+STAR_EMPHASIS = re.compile(r"(\*\*|\*)(?=\S)(.+?)(?<=\S)\1")
+# Underscores only count as emphasis at word edges, so snake_case survives.
+UNDERSCORE_EMPHASIS = re.compile(r"(?<!\w)(__|_)(?=\S)(.+?)(?<=\S)\1(?!\w)")
 
 
+def plain_title(heading: str) -> str:
+    """Turn the Markdown source of a heading into plain text for a title.
+
+    >>> plain_title("Session 3: Git & GitHub for contributors")
+    'Session 3: Git &amp; GitHub for contributors'
+    >>> plain_title('Using `*args`, [the docs](https://x.org) and *care* { #args }')
+    'Using *args, the docs and care'
+    >>> plain_title('A "quoted" snake_case <b>title</b> #')
+    'A &quot;quoted&quot; snake_case title'
+    """
+    heading = ATTR_LIST.sub("", heading)
+    heading = CLOSING_HASHES.sub("", heading)
+    parts = []
+    # Markup inside `code spans` is literal, so only the backticks are dropped
+    # there; everywhere else, links, inline HTML and emphasis are unwrapped.
+    for part in CODE_SPAN.split(heading):
+        if CODE_SPAN.fullmatch(part):
+            parts.append(part.strip("`"))
+            continue
+        part = LINK_OR_IMAGE.sub(r"\1", part)
+        part = HTML_TAG.sub("", part)
+        part = STAR_EMPHASIS.sub(r"\2", part)
+        part = UNDERSCORE_EMPHASIS.sub(r"\2", part)
+        parts.append(part)
+    # The theme writes the title into <title> and the og:title attribute
+    # without escaping it, so a quote or angle bracket has to be escaped here.
+    return html.escape("".join(parts).strip(), quote=True)
+
+
+# The social plugin draws its card while handling this same event, so the title
+# has to be in place first. A higher priority runs earlier; saying so
+# explicitly keeps the order from depending on the plugin's own priority.
+@event_priority(50)
 def on_page_markdown(markdown, *, page, config, files):
     """Use the page's first heading as its title, unless one is already set."""
     # The home page is titled with the site name alone; leave it that way.
@@ -27,6 +74,5 @@ def on_page_markdown(markdown, *, page, config, files):
         return markdown
     match = FIRST_HEADING.match(markdown)
     if match:
-        # Drop inline code and emphasis markers; the title is plain text.
-        page.meta["title"] = re.sub(r"[`*]", "", match.group(1))
+        page.meta["title"] = plain_title(match.group(1))
     return markdown
