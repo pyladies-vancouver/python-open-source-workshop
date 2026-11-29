@@ -4,7 +4,7 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
     hooks:
-      - id: ruff        # lint
+      - id: ruff-check  # lint
       - id: ruff-format # format
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0

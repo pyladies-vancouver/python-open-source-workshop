@@ -20,7 +20,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "ruff>=0.13", "build>=1.0"]
+dev = ["pytest>=7.0", "ruff>=0.17", "build>=1.0"]
 docs = ["sphinx>=7.0", "myst-parser>=2.0"]
 site = ["mkdocs-material[imaging]>=9.5", "mkdocs-same-dir>=0.1.3"]
 

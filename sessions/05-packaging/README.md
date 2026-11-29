@@ -43,7 +43,7 @@ license = "MIT"
 dependencies = []                 # runtime deps go here
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "ruff>=0.4", "build>=1.0"]   # extras: pip install ".[dev]"
+dev = ["pytest>=7.0", "ruff>=0.17", "build>=1.0"]   # extras: pip install ".[dev]"
 ```
 
 Things to notice:
