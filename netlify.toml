@@ -14,8 +14,9 @@
 
   # Netlify also builds the main branch (its "production" deploy). That copy
   # is not the real site, so it is built without SITE_URL: mkdocs.yml then
-  # falls back to the GitHub Pages address, and every page's canonical link
-  # tells search engines that the GitHub Pages copy is the one to index.
+  # falls back to its default, the handbook's published address, and every
+  # page's canonical link tells search engines that the published copy is the
+  # one to index.
   #
   # --strict turns warnings into errors: a broken link or a social card that
   # cannot be drawn fails the build instead of publishing a half-working site.

@@ -134,27 +134,33 @@ source directory.
 to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 
 1. If you run this workshop under your own GitHub org or username:
-    - In `mkdocs.yml`, set the default address inside the `!ENV` tag of
-      `site_url` to your own site's address (given after these steps). It
-      is the PyLadies Vancouver domain, so it does not contain the org name and
-      a search for `pyladies-vancouver` will not find it.
-    - Replace `pyladies-vancouver` with your org or username everywhere else:
-      in `mkdocs.yml` (`repo_url` and the footer links), in the links to this
-      repository in this README, in the `upstream` URLs in Session 3, in the
-      links to repository files in Sessions 5 and 6, and in the project URLs in
+    - Replace `pyladies-vancouver` with your org or username: in `mkdocs.yml`
+      (`repo_url` and the footer links), in the links to this repository in
+      this README, in the `upstream` URLs in Session 3, in the links to
+      repository files in Sessions 5 and 6, and in the project URLs in
       `pyproject.toml`.
     - Leave the attribution line under [License](#license) as it is: it
       credits the original workshop.
 2. Push to `main` so the workflow runs once (or trigger it from the **Actions**
    tab).
 3. In **Settings → Pages**, set the source to **Deploy from a branch →
-   `gh-pages` / (root)**.
+   `gh-pages` / (root)**. The same page then shows your handbook's address. It
+   is usually `https://YOUR-ORG.github.io/python-open-source-workshop/`, but
+   it is on your own domain if your org or account has a custom Pages domain.
+4. Run the workflow once more from the **Actions** tab. It reads that address
+   from the Pages settings and builds every page's canonical link and
+   link-preview card with it, which the first run could not do because Pages
+   was not on yet.
+5. In `mkdocs.yml`, set the default address inside the `!ENV` tag of
+   `site_url` to that same address. The workflow does not need it, but local
+   builds and Netlify's build of `main` use the default. It does not contain
+   the org name, so the replacement in step 1 does not change it.
 
-Your handbook then lives at
-`https://YOUR-ORG.github.io/python-open-source-workshop/`. You can also deploy
-by hand anytime with `python scripts/build_site.py gh-deploy --force --strict`.
-Keep `--strict`: without it, a machine that is missing Cairo publishes the site
-without its link-preview cards instead of stopping.
+You can also deploy by hand anytime with
+`python scripts/build_site.py gh-deploy --force --strict`. Keep `--strict`:
+without it, a machine that is missing Cairo publishes the site without its
+link-preview cards instead of stopping. A deploy by hand uses the default
+`site_url` from step 5.
 
 **Deploy previews on Netlify.** GitHub Pages is the handbook's home. The repo
 also carries a
