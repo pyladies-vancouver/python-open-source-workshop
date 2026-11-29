@@ -51,11 +51,16 @@ to run on an older one. To get a current Python:
 
 - **Any system:** download the installer from <https://www.python.org/downloads/>.
 - **With [uv](https://docs.astral.sh/uv/):** run `uv python install 3.14`, then
-  create the virtual environment in step 2 with `uv venv --python 3.14`.
+  create the virtual environment in step 2 with
+  `uv venv --python 3.14 --seed`. The `--seed` flag puts `pip` in the
+  environment, which step 3 needs.
 - **macOS with Homebrew:** `brew install python@3.14`.
 
 Installing a new Python does not replace or break the one your system came
-with: the two live side by side.
+with: the two live side by side. That also means plain `python` may still be
+the old one, or may not exist at all. If so, create the virtual environment in
+step 2 with `python3.14 -m venv .venv` (Windows: `py -3.14 -m venv .venv`).
+Once the environment is activated, `python` is the new one.
 
 ```bash
 # 1. Fork this repo on GitHub (button, top-right), then clone YOUR fork:
@@ -131,8 +136,9 @@ to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 1. If you run this workshop under your own GitHub org or username, replace
    `pyladies-vancouver` with it: in `mkdocs.yml` (`site_url`, the default
    address inside the `!ENV` tag, plus `repo_url` and the footer links), in the
-   links to this repository in this README, and in the `upstream` URLs in
-   Session 3. Leave the attribution line under [License](#license) as it is:
+   links to this repository in this README, in the `upstream` URLs in
+   Session 3, in the links to repository files in Sessions 5 and 6, and in the
+   project URLs in `pyproject.toml`. Leave the attribution line under [License](#license) as it is:
    it credits the original workshop.
 2. Push to `main` so the workflow runs once (or trigger it from the **Actions**
    tab).

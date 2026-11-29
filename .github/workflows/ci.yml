@@ -55,5 +55,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libcairo2
       - name: Install the site dependencies
         run: python -m pip install -e ".[site]"
+      # The hook that titles the pages has examples in its docstrings. The
+      # test job cannot run them, because it does not install MkDocs.
+      - name: Check the examples in the site hooks
+        run: python -m doctest scripts/site_hooks.py
       - name: Build the site, treating warnings as errors
         run: python scripts/build_site.py build --strict

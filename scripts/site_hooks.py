@@ -43,29 +43,35 @@ def plain_title(heading: str) -> str:
     'Using *args, the docs and care'
     >>> plain_title('A "quoted" snake_case <b>title</b> #')
     'A &quot;quoted&quot; snake_case title'
+    >>> plain_title("Testing with [`pytest`](https://x.org) at AT&amp;T")
+    'Testing with pytest at AT&amp;T'
     """
     heading = ATTR_LIST.sub("", heading)
     heading = CLOSING_HASHES.sub("", heading)
+    # Links first, so that link text which is itself a code span is unwrapped.
+    heading = LINK_OR_IMAGE.sub(r"\1", heading)
     parts = []
     # Markup inside `code spans` is literal, so only the backticks are dropped
-    # there; everywhere else, links, inline HTML and emphasis are unwrapped.
+    # there; everywhere else, inline HTML and emphasis are unwrapped.
     for part in CODE_SPAN.split(heading):
         if CODE_SPAN.fullmatch(part):
             parts.append(part.strip("`"))
             continue
-        part = LINK_OR_IMAGE.sub(r"\1", part)
         part = HTML_TAG.sub("", part)
         part = STAR_EMPHASIS.sub(r"\2", part)
         part = UNDERSCORE_EMPHASIS.sub(r"\2", part)
         parts.append(part)
     # The theme writes the title into <title> and the og:title attribute
     # without escaping it, so a quote or angle bracket has to be escaped here.
-    return html.escape("".join(parts).strip(), quote=True)
+    # Unescaping first keeps an entity already in the source (&amp;) from
+    # being escaped twice.
+    return html.escape(html.unescape("".join(parts).strip()), quote=True)
 
 
 # The social plugin draws its card while handling this same event, so the title
-# has to be in place first. A higher priority runs earlier; saying so
-# explicitly keeps the order from depending on the plugin's own priority.
+# has to be in place first. A higher priority runs earlier. The plugin runs
+# late on purpose (priority -100), so the default of 0 would also work; the
+# explicit value records that the order matters.
 @event_priority(50)
 def on_page_markdown(markdown, *, page, config, files):
     """Use the page's first heading as its title, unless one is already set."""

@@ -23,9 +23,9 @@ Reading `.github/workflows/ci.yml`, answer:
 ## Exercise 6.2: Watch CI run on a PR 🟢
 
 If you opened a PR in an earlier session, open it on GitHub and find the
-**Checks** section at the bottom. Watch the `lint` and `test` jobs run (or view a
-completed run). Click **Details** on one job to see the live log and the steps
-you just read about.
+**Checks** section at the bottom. Watch the `lint`, `test` and `site` jobs run
+(or view a completed run). Click **Details** on one job to see the live log and
+the steps you just read about.
 
 **Checkpoint:** you've seen the jobs from the YAML executing as real checks on a
 PR.
