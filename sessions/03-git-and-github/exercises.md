@@ -56,6 +56,7 @@ Export it: add `whisper` to the imports and `__all__` in
 ```python
 def test_whisper():
     from firstpr.textutils import whisper
+
     assert whisper("HELLO") == "(hello)"
 ```
 

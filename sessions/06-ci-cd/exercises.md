@@ -44,7 +44,7 @@ git switch -c ci-break-demo
 Add a lint error, an unused import at the top of `src/firstpr/textutils.py`:
 
 ```python
-import os   # unused: ruff will flag this
+import os  # unused: ruff will flag this
 ```
 
 Run the same check CI runs:
