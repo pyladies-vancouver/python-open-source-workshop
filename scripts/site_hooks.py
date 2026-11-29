@@ -28,6 +28,8 @@ CODE_SPAN = re.compile(r"(`+[^`]*`+)")
 ATTR_LIST = re.compile(r"\s*\{[^{}]*\}\s*$")  # "# Title { #custom-id }"
 CLOSING_HASHES = re.compile(r"\s+#+\s*$")  # "# Title #"
 LINK_OR_IMAGE = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")  # keep the link text
+CODE_SPAN_LINK = re.compile(r"!?\[(`+[^`]*`+)\]\([^)]*\)")  # [`code`](url)
+ENTITY = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
 HTML_TAG = re.compile(r"</?[A-Za-z][^>]*>")
 STAR_EMPHASIS = re.compile(r"(\*\*|\*)(?=\S)(.+?)(?<=\S)\1")
 # Underscores only count as emphasis at word edges, so snake_case survives.
@@ -45,27 +47,32 @@ def plain_title(heading: str) -> str:
     'A &quot;quoted&quot; snake_case title'
     >>> plain_title("Testing with [`pytest`](https://x.org) at AT&amp;T")
     'Testing with pytest at AT&amp;T'
+    >>> plain_title("Use `[text](url)` and `&amp;` in ?a=1&copy=2")
+    'Use [text](url) and &amp;amp; in ?a=1&amp;copy=2'
     """
     heading = ATTR_LIST.sub("", heading)
     heading = CLOSING_HASHES.sub("", heading)
-    # Links first, so that link text which is itself a code span is unwrapped.
-    heading = LINK_OR_IMAGE.sub(r"\1", heading)
+    # A link whose text is a code span would be cut in two by the split below,
+    # so it is unwrapped first. Other links are handled inside the loop.
+    heading = CODE_SPAN_LINK.sub(r"\1", heading)
     parts = []
     # Markup inside `code spans` is literal, so only the backticks are dropped
-    # there; everywhere else, inline HTML and emphasis are unwrapped.
+    # there; everywhere else, links, inline HTML and emphasis are unwrapped,
+    # and an entity already in the source (&amp;) is decoded so that the
+    # escaping at the end does not escape it twice.
     for part in CODE_SPAN.split(heading):
         if CODE_SPAN.fullmatch(part):
             parts.append(part.strip("`"))
             continue
+        part = LINK_OR_IMAGE.sub(r"\1", part)
         part = HTML_TAG.sub("", part)
         part = STAR_EMPHASIS.sub(r"\2", part)
         part = UNDERSCORE_EMPHASIS.sub(r"\2", part)
+        part = ENTITY.sub(lambda entity: html.unescape(entity.group()), part)
         parts.append(part)
     # The theme writes the title into <title> and the og:title attribute
     # without escaping it, so a quote or angle bracket has to be escaped here.
-    # Unescaping first keeps an entity already in the source (&amp;) from
-    # being escaped twice.
-    return html.escape(html.unescape("".join(parts).strip()), quote=True)
+    return html.escape("".join(parts).strip(), quote=True)
 
 
 # The social plugin draws its card while handling this same event, so the title
