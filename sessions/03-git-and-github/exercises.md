@@ -1,16 +1,18 @@
-# Session 3 — Exercises
+# Session 3: Exercises
+
+[🏠 Workshop home](../../README.md) · [All sessions](../README.md) · [Session 3 material](README.md)
 
 Goal: do a real fork→PR cycle end to end, then deliberately create and resolve a
 merge conflict so it never scares you again.
 
 ---
 
-## Exercise 3.1 — Wire up your remotes 🔌
+## Exercise 3.1: Wire up your remotes 🔌
 
 From inside your clone:
 
 ```bash
-git remote add upstream https://github.com/YOUR-ORG/python-open-source-workshop.git
+git remote add upstream https://github.com/pyladies-vancouver/python-open-source-workshop.git
 git remote -v
 ```
 
@@ -18,7 +20,7 @@ git remote -v
 
 ---
 
-## Exercise 3.2 — A real feature branch → PR 🌱
+## Exercise 3.2: A real feature branch → PR 🌱
 
 Let's add a small, genuinely useful function to `textutils.py`: `whisper`, the
 quiet opposite of `shout`.
@@ -54,6 +56,7 @@ Export it: add `whisper` to the imports and `__all__` in
 ```python
 def test_whisper():
     from firstpr.textutils import whisper
+
     assert whisper("HELLO") == "(hello)"
 ```
 
@@ -71,7 +74,7 @@ you'll use on real projects.
 
 ---
 
-## Exercise 3.3 — Read your own diff 👀
+## Exercise 3.3: Read your own diff 👀
 
 Before you pushed, you should have run `git diff`. Do it now on a fresh tweak:
 change the `whisper` docstring wording, then run `git diff`. Identify the `+`
@@ -81,7 +84,7 @@ and `-` lines. Commit the improvement.
 
 ---
 
-## Exercise 3.4 — The merge-conflict lab 💥 (safe & on purpose)
+## Exercise 3.4: The merge-conflict lab 💥 (safe & on purpose)
 
 You'll make two branches edit the *same line*, then reconcile them.
 
@@ -122,7 +125,7 @@ git branch -D bump-a bump-b
 
 ---
 
-## Stretch goal 3.5 — Keep your fork in sync 🔄
+## Stretch goal 3.5: Keep your fork in sync 🔄
 
 Practise the "catch up with upstream" dance you'll do at the start of every real
 contribution:
@@ -135,3 +138,7 @@ git push origin main       # update your fork's main too
 ```
 
 **Checkpoint:** your fork's `main` matches the upstream project's `main`.
+
+---
+
+[← Session 3 material](README.md) · [🏠 Workshop home](../../README.md) · [Session 4 →](../04-documentation/README.md)

@@ -12,10 +12,10 @@ author = "Workshop contributors"
 release = "0.1.0"
 
 extensions = [
-    "sphinx.ext.autodoc",   # pull docstrings out of the code
+    "sphinx.ext.autodoc",  # pull docstrings out of the code
     "sphinx.ext.napoleon",  # understand Google-style docstrings
-    "sphinx.ext.doctest",   # run the >>> examples as tests
-    "myst_parser",          # let us write pages in Markdown
+    "sphinx.ext.doctest",  # run the >>> examples as tests
+    "myst_parser",  # let us write pages in Markdown
 ]
 
 templates_path = ["_templates"]

@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - name: Install linter
         run: python -m pip install ruff
       - name: Run ruff
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.14", "3.15"]
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python ${{ matrix.python-version }}
@@ -37,3 +37,27 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Run tests
         run: pytest
+
+  # Builds the handbook site the same way the Docs workflow does when it
+  # publishes, but without deploying. The Docs workflow only runs after a merge,
+  # so without this job a broken link or a build problem would first show up
+  # as a failed publish on main.
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # The social plugin draws the link-preview cards with CairoSVG, which
+      # needs the Cairo system library.
+      - name: Install Cairo for the social cards
+        run: sudo apt-get update && sudo apt-get install -y libcairo2
+      - name: Install the site dependencies
+        run: python -m pip install -e ".[site]"
+      # The hook that titles the pages has examples in its docstrings. The
+      # test job cannot run them, because it does not install MkDocs.
+      - name: Check the examples in the site hooks
+        run: python -m doctest scripts/site_hooks.py
+      - name: Build the site, treating warnings as errors
+        run: python scripts/build_site.py build --strict

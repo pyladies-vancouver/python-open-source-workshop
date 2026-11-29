@@ -1,6 +1,8 @@
 # Workshop sessions
 
-The curriculum, one folder per session. Work through them in order — each
+[🏠 Workshop home](../README.md)
+
+The curriculum, one folder per session. Work through them in order: each
 builds on the last, and all hands-on work happens on this repository so you
 experience the whole contribution lifecycle on a single project.
 
@@ -14,7 +16,7 @@ experience the whole contribution lifecycle on a single project.
 | 6 | [CI/CD](06-ci-cd/README.md) | GitHub Actions, linting, fixing failures |
 
 Each folder contains:
-- **`README.md`** — the teaching material (read/present this)
-- **`exercises.md`** — the hands-on tasks with checkpoints
+- **`README.md`**: the teaching material (read/present this)
+- **`exercises.md`**: the hands-on tasks with checkpoints
 
 See [`../SCHEDULE.md`](../SCHEDULE.md) for the tentative timing.

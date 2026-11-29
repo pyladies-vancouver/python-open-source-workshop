@@ -11,13 +11,15 @@ Usage:
     python scripts/build_site.py            # just sync site-src/
     python scripts/build_site.py serve      # sync, then `mkdocs serve`
     python scripts/build_site.py build      # sync, then `mkdocs build`
-    python scripts/build_site.py gh-deploy --force   # sync, then deploy
+    python scripts/build_site.py build --strict      # ... failing on warnings
+    python scripts/build_site.py gh-deploy --force --strict   # sync, then deploy
 
 Any arguments are passed straight through to ``mkdocs``.
 """
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -58,12 +60,37 @@ def sync() -> None:
     print(f"Synced {len(INCLUDE)} entries into {SITE_SRC.relative_to(REPO)}/")
 
 
+def mkdocs_env() -> dict[str, str]:
+    """Return the environment to run MkDocs in.
+
+    The social plugin draws its cards with CairoSVG, which loads the Cairo
+    system library by name. On macOS, Homebrew installs it somewhere the
+    dynamic loader does not search by default, so the lookup fails even after
+    ``brew install cairo``. Pointing the loader's fallback path at Homebrew's
+    lib directory fixes that. Setting the variable replaces the loader's
+    built-in fallback list, so ``/usr/lib`` is kept on the end. An existing
+    value is respected, not replaced.
+    """
+    env = os.environ.copy()
+    if sys.platform == "darwin" and "DYLD_FALLBACK_LIBRARY_PATH" not in env:
+        homebrew_libs = [
+            path
+            for path in ("/opt/homebrew/lib", "/usr/local/lib")
+            if Path(path).is_dir()
+        ]
+        if homebrew_libs:
+            env["DYLD_FALLBACK_LIBRARY_PATH"] = ":".join([*homebrew_libs, "/usr/lib"])
+    return env
+
+
 def main(argv: list[str]) -> int:
     sync()
     if not argv:
         return 0
     # Pass remaining args through to mkdocs (serve, build, gh-deploy, ...).
-    return subprocess.call([sys.executable, "-m", "mkdocs", *argv], cwd=REPO)
+    return subprocess.call(
+        [sys.executable, "-m", "mkdocs", *argv], cwd=REPO, env=mkdocs_env()
+    )
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@
 # The repo-root files stay the single source of truth.
 #
 # Build/preview locally (this runs the copy for you):
-#     pip install mkdocs-material
+#     python -m pip install -e ".[site]"
 #     python scripts/build_site.py serve     # live preview at 127.0.0.1:8000
 #     python scripts/build_site.py build     # one-off build into ./site
 #
@@ -28,7 +28,15 @@ copyright: >-
   code <a href="https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/LICENSE">MIT</a>
 
 # Update these to your GitHub org/user once the repo is pushed.
-site_url: https://pyladies-vancouver.github.io/python-open-source-workshop/
+#
+# `site_url` defaults to the GitHub Pages address, the handbook's home. A build
+# that is served somewhere else sets the SITE_URL environment variable instead
+# (netlify.toml does, for pull request deploy previews), so the canonical link
+# and the social-card image URLs point at the address the page is served from.
+# The default only applies when SITE_URL is unset: a SITE_URL that is set but
+# empty builds a site with no canonical link or card images, so never pass an
+# empty value.
+site_url: !ENV [SITE_URL, "https://pyladies-vancouver.github.io/python-open-source-workshop/"]
 repo_url: https://github.com/pyladies-vancouver/python-open-source-workshop
 repo_name: python-open-source-workshop
 
@@ -72,8 +80,24 @@ theme:
 extra_css:
   - site-assets/pyladies.css
 
+# Titles each page from its first heading, for the browser tab and the social
+# card, while the sidebar keeps the short labels from `nav` below.
+hooks:
+  - scripts/site_hooks.py
+
 plugins:
   - search
+  # Adds Open Graph / Twitter meta tags to every page and generates a preview
+  # card image per page, so links shared in chat and social apps unfurl nicely.
+  # Needs the imaging extras (`mkdocs-material[imaging]`, already in the `site`
+  # extra) and the Cairo system library: `brew install cairo` on macOS,
+  # `apt-get install libcairo2` on Debian/Ubuntu.
+  - social:
+      # The palette above is `custom`, so the plugin cannot read the brand
+      # colours from it. These match --plv-pink in site-assets/pyladies.css.
+      cards_layout_options:
+        background_color: "#fa023c"
+        color: "#ffffff"
 
 markdown_extensions:
   - admonition
@@ -116,9 +140,13 @@ nav:
   - Contributing: CONTRIBUTING.md
   - Code of Conduct: CODE_OF_CONDUCT.md
 
-# A few session pages link to code files (pyproject.toml, ci.yml, ...) that are
-# not site pages. Those links work when browsing on GitHub; on the site they're
-# reported but never fail the build.
+# Link checking. The site is always built with --strict (in CI on every pull
+# request, on Netlify, and when publishing), which turns warnings into errors.
+#
+# So a relative link to a file that is not a site page (pyproject.toml,
+# ci.yml, ...) FAILS the build, even though it works when browsing on GitHub.
+# Link to such files by their full GitHub URL instead, as the session pages do.
+# The two `info` settings below are only reported and never fail the build.
 validation:
   absolute_links: info
   unrecognized_links: info

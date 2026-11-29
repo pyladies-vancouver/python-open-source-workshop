@@ -1,0 +1,47 @@
+# Netlify configuration for the handbook site.
+#
+# The handbook's home is GitHub Pages, published by the Docs workflow. Netlify
+# is here for one thing: a "deploy preview" of every pull request, so a change
+# to the curriculum can be read as a rendered site before it is merged.
+#
+# Connect the repository once in the Netlify UI; everything else is read from
+# this file, so no build settings need to be filled in there.
+
+[build]
+  # scripts/build_site.py copies the curriculum into site-src/ and then runs
+  # MkDocs, which writes the finished site to ./site.
+  publish = "site"
+
+  # Netlify also builds the main branch (its "production" deploy). That copy
+  # is not the real site, so it is built without SITE_URL: mkdocs.yml then
+  # falls back to the GitHub Pages address, and every page's canonical link
+  # tells search engines that the GitHub Pages copy is the one to index.
+  #
+  # --strict turns warnings into errors: a broken link or a social card that
+  # cannot be drawn fails the build instead of publishing a half-working site.
+  command = """
+    python -m pip install -e ".[site]" && \
+    python scripts/build_site.py build --strict
+  """
+
+[build.environment]
+  # Matches `requires-python` in pyproject.toml and the Docs workflow.
+  PYTHON_VERSION = "3.14"
+
+# Deploy previews (one per pull request). SITE_URL feeds `site_url` in
+# mkdocs.yml, which the canonical link and the social-card image URLs are built
+# from. DEPLOY_PRIME_URL is the address of this particular deploy, so the
+# preview's link-preview tags point at the preview itself and can be tested.
+[context.deploy-preview]
+  command = """
+    python -m pip install -e ".[site]" && \
+    SITE_URL="$DEPLOY_PRIME_URL/" python scripts/build_site.py build --strict
+  """
+
+# Branch deploys are off unless enabled in the Netlify UI; if they are turned
+# on, they behave like deploy previews.
+[context.branch-deploy]
+  command = """
+    python -m pip install -e ".[site]" && \
+    SITE_URL="$DEPLOY_PRIME_URL/" python scripts/build_site.py build --strict
+  """

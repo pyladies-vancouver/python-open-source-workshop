@@ -20,6 +20,6 @@ api
 ```python
 from firstpr import greet, shout
 
-print(greet("Ada"))        # Hi, Ada!
-print(shout("hello"))      # HELLO!
+print(greet("Ada"))  # Hi, Ada!
+print(shout("hello"))  # HELLO!
 ```

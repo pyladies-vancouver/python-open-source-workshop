@@ -44,6 +44,8 @@ site-src/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+# Social card images cached by the MkDocs Material social plugin
+.cache/
 .tox/
 
 # Coverage

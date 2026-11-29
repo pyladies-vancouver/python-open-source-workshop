@@ -4,7 +4,7 @@ A hands-on, ~6-hour workshop that takes you from "I've never contributed to open
 source" to "I've opened a real pull request, updated docs, built a package, and
 watched CI run on my change."
 
-Everything happens on **one small repository — this one.** It ships as a tiny,
+Everything happens on **one small repository: this one.** It ships as a tiny,
 working Python package called `firstpr`, complete with tests, documentation,
 packaging metadata, and continuous integration. You'll practice the *entire*
 contribution lifecycle on it, safely, before taking those skills to any project
@@ -22,7 +22,7 @@ assumed.
 ## What you'll be able to do by the end
 
 - Find beginner-friendly projects and issues, and read a repository confidently
-- Fork, clone, branch, commit, push, and open a pull request — and update it after review
+- Fork, clone, branch, commit, push, and open a pull request, and update it after review
 - Improve documentation and build the docs locally
 - Turn code into an installable package and publish it to TestPyPI
 - Read and extend a GitHub Actions CI pipeline, and fix a failing check
@@ -43,7 +43,24 @@ Each session folder has a `README.md` (the teaching material) and an
 
 ## Setup (do this before the workshop if you can)
 
-You need **Python 3.9+**, **git**, and a free **GitHub account**.
+You need **Python 3.14+**, **git**, and a free **GitHub account**.
+
+Check your Python with `python --version`. The Python that ships with your
+operating system is often older than 3.14, and the install step below refuses
+to run on an older one. To get a current Python:
+
+- **Any system:** download the installer from <https://www.python.org/downloads/>.
+- **With [uv](https://docs.astral.sh/uv/):** run `uv python install 3.14`, then
+  create the virtual environment in step 2 with
+  `uv venv --python 3.14 --seed`. The `--seed` flag puts `pip` in the
+  environment, which step 3 needs.
+- **macOS with Homebrew:** `brew install python@3.14`.
+
+Installing a new Python does not replace or break the one your system came
+with: the two live side by side. That also means plain `python` may still be
+the old one, or may not exist at all. If so, create the virtual environment in
+step 2 with `python3.14 -m venv .venv` (Windows: `py -3.14 -m venv .venv`).
+Once the environment is activated, `python` is the new one.
 
 ```bash
 # 1. Fork this repo on GitHub (button, top-right), then clone YOUR fork:
@@ -62,7 +79,7 @@ pytest            # tests should pass
 ruff check .      # linter should be clean
 ```
 
-If that all runs, you're ready. If not, bring the error to session 1 — debugging
+If that all runs, you're ready. If not, bring the error to session 1: debugging
 setup together is part of the fun.
 
 ## Repository map
@@ -91,16 +108,21 @@ python-open-source-workshop/
 
 The whole curriculum is also published as a searchable website using
 [MkDocs](https://www.mkdocs.org/) with the Material theme. The site reads the
-same Markdown files you see in the repo — nothing is duplicated — so the repo
+same Markdown files you see in the repo, with nothing duplicated, so the repo
 and the site never drift apart.
 
 Preview or build it locally:
 
 ```bash
-python -m pip install mkdocs-material
+python -m pip install -e ".[site]"
 python scripts/build_site.py serve     # live preview at http://127.0.0.1:8000
 python scripts/build_site.py build     # one-off build into ./site
 ```
+
+The link-preview cards need the Cairo system library: `brew install cairo` on
+macOS, `sudo apt-get install libcairo2` on Debian/Ubuntu. On macOS, build
+through `scripts/build_site.py` as shown above, not `mkdocs` directly: the
+script tells MkDocs where Homebrew put Cairo.
 
 The helper script copies the curriculum into a generated `site-src/` folder
 (git-ignored) and then runs MkDocs; this lets `README.md` and friends stay at
@@ -111,8 +133,13 @@ source directory.
 [`docs.yml`](https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/.github/workflows/docs.yml) workflow builds and publishes the site
 to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 
-1. Edit `mkdocs.yml` and replace `YOUR-ORG` in `site_url` and `repo_url` with
-   your GitHub org/username (also update the clone URLs in this README).
+1. If you run this workshop under your own GitHub org or username, replace
+   `pyladies-vancouver` with it: in `mkdocs.yml` (`site_url`, the default
+   address inside the `!ENV` tag, plus `repo_url` and the footer links), in the
+   links to this repository in this README, in the `upstream` URLs in
+   Session 3, in the links to repository files in Sessions 5 and 6, and in the
+   project URLs in `pyproject.toml`. Leave the attribution line under [License](#license) as it is:
+   it credits the original workshop.
 2. Push to `main` so the workflow runs once (or trigger it from the **Actions**
    tab).
 3. In **Settings → Pages**, set the source to **Deploy from a branch →
@@ -120,7 +147,17 @@ to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 
 Your handbook then lives at
 `https://YOUR-ORG.github.io/python-open-source-workshop/`. You can also deploy
-by hand anytime with `python scripts/build_site.py gh-deploy`.
+by hand anytime with `python scripts/build_site.py gh-deploy --force --strict`.
+Keep `--strict`: without it, a machine that is missing Cairo publishes the site
+without its link-preview cards instead of stopping.
+
+**Deploy previews on Netlify.** GitHub Pages is the handbook's home. The repo
+also carries a
+[`netlify.toml`](https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/netlify.toml),
+so that Netlify can add a preview of the rendered handbook to every pull
+request. One-time setup: in Netlify, add a new site from this GitHub repository
+and leave the build command and publish directory empty. `netlify.toml`
+supplies both, along with the Python version.
 
 ## License
 

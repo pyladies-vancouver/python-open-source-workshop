@@ -1,4 +1,6 @@
-# Session 3 — Git & GitHub for contributors
+# Session 3: Git & GitHub for contributors
+
+[🏠 Workshop home](../../README.md) · [All sessions](../README.md) · [Session 3 exercises](exercises.md)
 
 **Duration:** ~60 min · **Format:** live-along + a merge-conflict lab
 **Goal:** run the full fork → PR cycle confidently, keep your fork in sync, and
@@ -35,7 +37,7 @@ The standard contributor setup has **two remotes**:
 
 ```bash
 # after cloning your fork, add the original project as "upstream":
-git remote add upstream https://github.com/YOUR-ORG/python-open-source-workshop.git
+git remote add upstream https://github.com/pyladies-vancouver/python-open-source-workshop.git
 git remote -v      # verify: you should see origin AND upstream
 ```
 
@@ -67,7 +69,7 @@ git push -u origin fix-word-count-tabs
 ```
 
 **Reading a diff:** lines starting with `+` are additions, `-` are removals.
-Green good, red gone. Always run `git diff` before you commit — it's the cheapest
+Green good, red gone. Always run `git diff` before you commit: it's the cheapest
 bug-catcher there is.
 
 **Good commits** are small and focused, with an imperative summary line
@@ -76,7 +78,7 @@ probably doing too much.
 
 ## 4. Responding to review (5 min)
 
-Reviewers will comment. To address feedback, you **don't** open a new PR — you
+Reviewers will comment. To address feedback, you **don't** open a new PR: you
 just add more commits to the *same branch* and push again; the PR updates
 automatically:
 
@@ -118,7 +120,11 @@ Head to [`exercises.md`](exercises.md).
 
 ### Key terms from this session
 
-- **origin vs upstream** — your fork vs the original project
-- **branch per change** — never work on `main` directly
-- **`git status` / `git diff`** — your two most-used commands
-- **conflict markers** `<<<<<<< ======= >>>>>>>` — edit, remove, add, commit
+- **origin vs upstream**: your fork vs the original project
+- **branch per change**: never work on `main` directly
+- **`git status` / `git diff`**: your two most-used commands
+- **conflict markers** `<<<<<<< ======= >>>>>>>`: edit, remove, add, commit
+
+---
+
+[← Session 2 exercises](../02-finding-projects/exercises.md) · [🏠 Workshop home](../../README.md) · [Session 3 exercises →](exercises.md)

@@ -1,7 +1,7 @@
 # Contributing
 
 Welcome! This project exists to be contributed to. Every step below is
-something you'll practice during the workshop — and the same pattern works on
+something you'll practice during the workshop, and the same pattern works on
 most Python projects you'll meet in the wild.
 
 ## The contribution loop, in short
@@ -9,7 +9,7 @@ most Python projects you'll meet in the wild.
 1. **Find or open an issue** describing what you want to change.
 2. **Fork** the repo and **clone** your fork.
 3. Create a **branch** with a descriptive name: `git switch -c fix-titleize-docstring`.
-4. Make your change. Keep it focused — one idea per pull request.
+4. Make your change. Keep it focused: one idea per pull request.
 5. **Run the checks locally**: `pytest` and `ruff check .` should both pass.
 6. **Commit** with a clear message, **push** your branch, and **open a pull request**.
 7. Respond to review feedback by pushing more commits to the same branch.
@@ -59,4 +59,4 @@ you touched. You keep the copyright on what you wrote.
 ## Code of conduct
 
 By participating you agree to uphold our [Code of Conduct](CODE_OF_CONDUCT.md).
-Be kind. Assume good faith. Ask questions freely — everyone here was new once.
+Be kind. Assume good faith. Ask questions freely: everyone here was new once.

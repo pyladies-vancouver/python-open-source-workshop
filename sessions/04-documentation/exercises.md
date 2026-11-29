@@ -1,10 +1,12 @@
-# Session 4 — Exercises
+# Session 4: Exercises
+
+[🏠 Workshop home](../../README.md) · [All sessions](../README.md) · [Session 4 material](README.md)
 
 Goal: improve real documentation, build it, and see doctests protect you.
 
 ---
 
-## Exercise 4.1 — Build the docs 🏗️
+## Exercise 4.1: Build the docs 🏗️
 
 ```bash
 python -m pip install -e ".[docs]"
@@ -19,7 +21,7 @@ documented on a web page that was generated from the code.
 
 ---
 
-## Exercise 4.2 — Improve a docstring, watch it appear ✨
+## Exercise 4.2: Improve a docstring, watch it appear ✨
 
 Pick `titleize` in `src/firstpr/textutils.py`. Its docstring mentions it differs
 from `str.title`. Add a second example to the `Examples:` section showing that
@@ -36,7 +38,7 @@ Rebuild the docs and refresh the API page.
 
 ---
 
-## Exercise 4.3 — Feel a doctest catch you 🧷
+## Exercise 4.3: Feel a doctest catch you 🧷
 
 Doctests keep examples honest. Prove it:
 
@@ -53,7 +55,7 @@ can't quietly rot.
 
 ---
 
-## Exercise 4.4 — Ship a documentation PR 📤
+## Exercise 4.4: Ship a documentation PR 📤
 
 Turn Exercise 4.2 into a real contribution:
 
@@ -70,13 +72,17 @@ git push -u origin docs-titleize-example
 Open the PR on GitHub with a one-line description.
 
 **Checkpoint:** you have an open PR labelled (or titled) as a documentation
-change — often the single most-welcomed kind of first contribution.
+change, often the single most-welcomed kind of first contribution.
 
 ---
 
-## Stretch goal 4.5 — Add a narrative page 📚
+## Stretch goal 4.5: Add a narrative page 📚
 
 Create `docs/tutorial.md` with a short "getting started with firstpr" walkthrough
 (install, import, call two functions). Add `tutorial` to the `toctree` in
 `docs/index.md`, rebuild, and confirm it appears in the sidebar. Bonus: this
 teaches you how `toctree` wires pages together in Sphinx.
+
+---
+
+[← Session 4 material](README.md) · [🏠 Workshop home](../../README.md) · [Session 5 →](../05-packaging/README.md)

@@ -13,8 +13,8 @@
 
 /* Material loads only the one family named in mkdocs.yml's `font.text`
  * (Inter, the brand's fontSans). The display face has to be requested here
- * or the heading rule at the bottom silently falls back to Inter. */
-@import url("https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&display=swap");
+ * or the site-title rule at the bottom silently falls back to Inter. */
+@import url("https://fonts.googleapis.com/css2?family=Quantico:wght@700&display=swap");
 
 :root {
   /* Brand tokens, verbatim from the site. */
@@ -89,12 +89,13 @@
 
 /* ---------- Typography ---------- */
 
-/* fontDisplay from the brand tokens. Material applies one family to
- * everything, so headings are re-pointed here. */
-.md-typeset h1,
-.md-typeset h2,
-.md-typeset h3,
-.md-header__topic {
+/* fontDisplay from the brand tokens, used for the site title in the header
+ * only. Page headings (h1 to h3) stay in Inter: Quantico's squared, wide
+ * letterforms were hard to read at heading sizes in running content, most
+ * of all in headings with digits and punctuation. `:first-child` is the
+ * site title; the second topic is the page title that slides in on scroll,
+ * which is a page heading and stays in Inter too. */
+.md-header__topic:first-child {
   font-family: Quantico, Inter, system-ui, sans-serif;
   letter-spacing: 0.01em;
 }
