@@ -116,8 +116,9 @@ source directory.
 [`docs.yml`](https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/.github/workflows/docs.yml) workflow builds and publishes the site
 to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 
-1. Edit `mkdocs.yml` and replace `YOUR-ORG` in `site_url` and `repo_url` with
-   your GitHub org/username (also update the clone URLs in this README).
+1. Edit `mkdocs.yml` and point `site_url` (the default address inside the
+   `!ENV` tag) and `repo_url` at your own GitHub org/username (also update the
+   clone URLs in this README).
 2. Push to `main` so the workflow runs once (or trigger it from the **Actions**
    tab).
 3. In **Settings → Pages**, set the source to **Deploy from a branch →
@@ -126,6 +127,13 @@ to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 Your handbook then lives at
 `https://YOUR-ORG.github.io/python-open-source-workshop/`. You can also deploy
 by hand anytime with `python scripts/build_site.py gh-deploy`.
+
+**Deploying to Netlify, with deploy previews.** The repo also carries a
+[`netlify.toml`](https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/netlify.toml),
+so Netlify can build the same site and add a preview of the rendered handbook
+to every pull request. One-time setup: in Netlify, add a new site from this
+GitHub repository and leave the build command and publish directory empty.
+`netlify.toml` supplies both, along with the Python version.
 
 ## License
 

@@ -12,6 +12,11 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
-        # mkdocs.yml uses MkDocs' !ENV tag, which a strict YAML check rejects.
-        # --unsafe only checks the syntax and accepts custom tags.
+        exclude: ^mkdocs\.yml$
+      # mkdocs.yml uses MkDocs' !ENV tag, which the strict check above rejects.
+      # --unsafe only checks the syntax and accepts custom tags, so it is
+      # limited to that one file; every other YAML file gets the full check.
+      - id: check-yaml
+        name: check yaml (mkdocs.yml, syntax only)
+        files: ^mkdocs\.yml$
         args: [--unsafe]

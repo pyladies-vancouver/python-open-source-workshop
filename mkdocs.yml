@@ -33,6 +33,9 @@ copyright: >-
 # somewhere else sets the SITE_URL environment variable instead (netlify.toml
 # does, for the Netlify site and its deploy previews), so the canonical link
 # and the social-card image URLs point at the address the page is served from.
+# The default only applies when SITE_URL is unset: a SITE_URL that is set but
+# empty builds a site with no canonical link or card images, so never pass an
+# empty value.
 site_url: !ENV [SITE_URL, "https://pyladies-vancouver.github.io/python-open-source-workshop/"]
 repo_url: https://github.com/pyladies-vancouver/python-open-source-workshop
 repo_name: python-open-source-workshop
