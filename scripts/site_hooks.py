@@ -13,9 +13,14 @@ the short labels.
 from __future__ import annotations
 
 import html
+import logging
 import re
 
 from mkdocs.plugins import event_priority
+
+# MkDocs counts warnings logged under the "mkdocs" namespace, and --strict
+# turns them into a failed build.
+log = logging.getLogger("mkdocs.hooks.site_hooks")
 
 # A "# Heading" that is the first non-blank line of the page. Blank lines may
 # come first, and the heading may be indented by up to three spaces (four or
@@ -25,9 +30,15 @@ from mkdocs.plugins import event_priority
 FIRST_HEADING = re.compile(r"\A(?:[ \t]*\n)* {0,3}# +(.+?)[ \t]*$", re.MULTILINE)
 
 CODE_SPAN = re.compile(r"(`+[^`]*`+)")
-ATTR_LIST = re.compile(r"\s*\{[^{}]*\}\s*$")  # "# Title { #custom-id }"
+# "# Title { #custom-id }". Like the attr_list extension, this needs a space
+# before the brace and something inside it, so a literal "{}" is kept.
+ATTR_LIST = re.compile(r"[ ]+\{:?[ ]*[^{}\s][^{}]*\}[ ]*$")
 CLOSING_HASHES = re.compile(r"\s+#+\s*$")  # "# Title #"
-LINK_OR_IMAGE = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")  # keep the link text
+# [text](url) or ![alt](url): keep the text. The text may not contain another
+# bracket, so in a link that wraps an image the image is unwrapped first and
+# the link on the next pass. The URL may contain one level of parentheses.
+LINK_OR_IMAGE = re.compile(r"!?\[([^\[\]]*)\]\((?:[^()]|\([^()]*\))*\)")
+AUTOLINK = re.compile(r"<((?:https?|ftp|mailto):[^<>\s]+|[^<>\s@]+@[^<>\s@]+)>")
 PLACEHOLDER = re.compile(r"\x00(\d+)\x00")  # stands in for a code span
 ENTITY = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
 HTML_TAG = re.compile(r"</?[A-Za-z][^>]*>")
@@ -49,6 +60,10 @@ def plain_title(heading: str) -> str:
     'Testing with pytest at AT&amp;T'
     >>> plain_title("Read [the `venv` docs](https://x.org) *now*")
     'Read the venv docs now'
+    >>> plain_title("[![badge](img.svg)](https://x.org/a_(b)) ***Both*** {}")
+    'badge Both {}'
+    >>> plain_title("See <https://x.org> or <me@x.org>")
+    'See https://x.org or me@x.org'
     >>> plain_title("Use `[text](url)` and `&amp;` in ?a=1&copy=2")
     'Use [text](url) and &amp;amp; in ?a=1&amp;copy=2'
     """
@@ -67,10 +82,17 @@ def plain_title(heading: str) -> str:
         return f"\x00{len(spans) - 1}\x00"
 
     text = CODE_SPAN.sub(stash, heading)
-    text = LINK_OR_IMAGE.sub(r"\1", text)
+    # Autolinks look like HTML tags, so they go first and keep their address.
+    text = AUTOLINK.sub(r"\1", text)
     text = HTML_TAG.sub("", text)
-    text = STAR_EMPHASIS.sub(r"\2", text)
-    text = UNDERSCORE_EMPHASIS.sub(r"\2", text)
+    # Links and emphasis can be nested (a link around an image, ***both***),
+    # so they are unwrapped one layer at a time until nothing changes.
+    previous = None
+    while text != previous:
+        previous = text
+        text = LINK_OR_IMAGE.sub(r"\1", text)
+        text = STAR_EMPHASIS.sub(r"\2", text)
+        text = UNDERSCORE_EMPHASIS.sub(r"\2", text)
     # Decode an entity already in the source (&amp;), so that the escaping
     # below does not escape it twice.
     text = ENTITY.sub(lambda entity: html.unescape(entity.group()), text)
@@ -94,4 +116,14 @@ def on_page_markdown(markdown, *, page, config, files):
     match = FIRST_HEADING.match(markdown)
     if match:
         page.meta["title"] = plain_title(match.group(1))
+    else:
+        # Without a title from here, the browser tab and the social card fall
+        # back to the short sidebar label ("Material"). Warn, so that a strict
+        # build stops instead of publishing the page under that label.
+        log.warning(
+            "%s does not start with a '# Heading' line, so it has no page "
+            "title. Put the heading first, or set 'title:' in the page's "
+            "front matter.",
+            page.file.src_uri,
+        )
     return markdown
