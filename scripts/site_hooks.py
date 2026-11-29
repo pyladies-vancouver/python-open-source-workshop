@@ -28,7 +28,7 @@ CODE_SPAN = re.compile(r"(`+[^`]*`+)")
 ATTR_LIST = re.compile(r"\s*\{[^{}]*\}\s*$")  # "# Title { #custom-id }"
 CLOSING_HASHES = re.compile(r"\s+#+\s*$")  # "# Title #"
 LINK_OR_IMAGE = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")  # keep the link text
-CODE_SPAN_LINK = re.compile(r"!?\[(`+[^`]*`+)\]\([^)]*\)")  # [`code`](url)
+PLACEHOLDER = re.compile(r"\x00(\d+)\x00")  # stands in for a code span
 ENTITY = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
 HTML_TAG = re.compile(r"</?[A-Za-z][^>]*>")
 STAR_EMPHASIS = re.compile(r"(\*\*|\*)(?=\S)(.+?)(?<=\S)\1")
@@ -47,32 +47,38 @@ def plain_title(heading: str) -> str:
     'A &quot;quoted&quot; snake_case title'
     >>> plain_title("Testing with [`pytest`](https://x.org) at AT&amp;T")
     'Testing with pytest at AT&amp;T'
+    >>> plain_title("Read [the `venv` docs](https://x.org) *now*")
+    'Read the venv docs now'
     >>> plain_title("Use `[text](url)` and `&amp;` in ?a=1&copy=2")
     'Use [text](url) and &amp;amp; in ?a=1&amp;copy=2'
     """
     heading = ATTR_LIST.sub("", heading)
     heading = CLOSING_HASHES.sub("", heading)
-    # A link whose text is a code span would be cut in two by the split below,
-    # so it is unwrapped first. Other links are handled inside the loop.
-    heading = CODE_SPAN_LINK.sub(r"\1", heading)
-    parts = []
-    # Markup inside `code spans` is literal, so only the backticks are dropped
-    # there; everywhere else, links, inline HTML and emphasis are unwrapped,
-    # and an entity already in the source (&amp;) is decoded so that the
-    # escaping at the end does not escape it twice.
-    for part in CODE_SPAN.split(heading):
-        if CODE_SPAN.fullmatch(part):
-            parts.append(part.strip("`"))
-            continue
-        part = LINK_OR_IMAGE.sub(r"\1", part)
-        part = HTML_TAG.sub("", part)
-        part = STAR_EMPHASIS.sub(r"\2", part)
-        part = UNDERSCORE_EMPHASIS.sub(r"\2", part)
-        part = ENTITY.sub(lambda entity: html.unescape(entity.group()), part)
-        parts.append(part)
+
+    # Markup inside `code spans` is literal. Each span is swapped for a
+    # placeholder while the rest of the heading is cleaned up, then put back
+    # without its backticks. That way a link whose text contains a code span
+    # is still seen as one link, and link-shaped text inside a code span is
+    # left alone.
+    spans: list[str] = []
+
+    def stash(match: re.Match[str]) -> str:
+        spans.append(match.group().strip("`"))
+        return f"\x00{len(spans) - 1}\x00"
+
+    text = CODE_SPAN.sub(stash, heading)
+    text = LINK_OR_IMAGE.sub(r"\1", text)
+    text = HTML_TAG.sub("", text)
+    text = STAR_EMPHASIS.sub(r"\2", text)
+    text = UNDERSCORE_EMPHASIS.sub(r"\2", text)
+    # Decode an entity already in the source (&amp;), so that the escaping
+    # below does not escape it twice.
+    text = ENTITY.sub(lambda entity: html.unescape(entity.group()), text)
+    text = PLACEHOLDER.sub(lambda match: spans[int(match.group(1))], text)
+
     # The theme writes the title into <title> and the og:title attribute
     # without escaping it, so a quote or angle bracket has to be escaped here.
-    return html.escape("".join(parts).strip(), quote=True)
+    return html.escape(text.strip(), quote=True)
 
 
 # The social plugin draws its card while handling this same event, so the title
