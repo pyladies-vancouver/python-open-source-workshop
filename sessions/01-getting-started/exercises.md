@@ -47,10 +47,10 @@ pushing.
    copy* under your account.
 2. On your fork, click the green **Code** button, copy the HTTPS URL, and clone:
 
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/python-open-source-workshop.git
-   cd python-open-source-workshop
-   ```
+    ```bash
+    git clone https://github.com/YOUR-USERNAME/python-open-source-workshop.git
+    cd python-open-source-workshop
+    ```
 
 **Checkpoint:** you're inside the project folder on your own machine.
 

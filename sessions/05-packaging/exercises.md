@@ -79,18 +79,18 @@ python -m build
 2. Create an **API token** at <https://test.pypi.org/manage/account/token/>.
 3. Upload with twine:
 
-   ```bash
-   python -m pip install twine
-   python -m twine upload --repository testpypi dist/*
-   # username: __token__
-   # password: paste your TestPyPI token (starts with pypi-...)
-   ```
+    ```bash
+    python -m pip install twine
+    python -m twine upload --repository testpypi dist/*
+    # username: __token__
+    # password: paste your TestPyPI token (starts with pypi-...)
+    ```
 
 4. Install your own package from TestPyPI in a fresh environment:
 
-   ```bash
-   python -m pip install --index-url https://test.pypi.org/simple/ firstpr-yourhandle
-   ```
+    ```bash
+    python -m pip install --index-url https://test.pypi.org/simple/ firstpr-yourhandle
+    ```
 
 **Checkpoint:** your package has a public page on test.pypi.org, and you
 installed it by name. You've now shipped software. 🎉
