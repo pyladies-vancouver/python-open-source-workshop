@@ -46,9 +46,11 @@ jobs:
       #
       # Three outcomes:
       #   - GitHub returns the address: use it.
-      #   - Pages is not enabled yet (404, a fork's very first run): use the
+      #   - Pages is not enabled yet (a fork's very first run): use the
       #     address the site will get by default, OWNER.github.io/REPO, so even
-      #     that first deploy never points at someone else's site.
+      #     that first deploy never points at someone else's site. (A repository
+      #     that is itself named OWNER.github.io is served from the root, not
+      #     from that address; enabling Pages and re-running corrects it.)
       #   - Anything else (an outage, a rate limit, a token without access):
       #     retry, then fail. Publishing with a guessed address would be worse
       #     than not publishing, and the next run puts it right.
@@ -67,13 +69,17 @@ jobs:
               break
             fi
             status=$(printf '%s' "$answer" | jq -r '.status // empty' 2>/dev/null || true)
-            if [ "$status" = "404" ]; then
+            # GitHub also answers 404 to a token that may not read the Pages
+            # settings, so "not enabled" is confirmed from the repository
+            # itself before the default address is used.
+            if [ "$status" = "404" ] \
+                && [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages 2>/dev/null || true)" = "false" ]; then
               echo "::warning::Pages is not enabled for this repository yet, so the site is built for $default_address. Enable Pages; if its settings then show a different address, run this workflow again."
               url="$default_address"
               break
             fi
             echo "Attempt $attempt: could not read the Pages settings (status: ${status:-none})."
-            sleep 5
+            if [ "$attempt" -lt 3 ]; then sleep 5; fi
           done
 
           # The address is http:// when a custom domain does not enforce HTTPS,
