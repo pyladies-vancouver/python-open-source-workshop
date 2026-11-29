@@ -153,8 +153,9 @@ to a `gh-pages` branch on every push to `main`. One-time setup after you push:
    was not on yet.
 5. In `mkdocs.yml`, set the default address inside the `!ENV` tag of
    `site_url` to that same address. The workflow does not need it, but local
-   builds and Netlify's build of `main` use the default. It does not contain
-   the org name, so the replacement in step 1 does not change it.
+   builds and Netlify's build of `main` use the default. The default that
+   ships in this repository does not contain the org name, which is why step 1
+   did not change it.
 
 You can also deploy by hand anytime with
 `python scripts/build_site.py gh-deploy --force --strict`. Keep `--strict`:

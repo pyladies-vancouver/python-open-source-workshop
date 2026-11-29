@@ -27,7 +27,8 @@ copyright: >-
   curriculum <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
   code <a href="https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/LICENSE">MIT</a>
 
-# Update these to your GitHub org/user once the repo is pushed.
+# If you run this workshop under your own org, see "Deploying to GitHub Pages"
+# in the README for what to change here.
 #
 # `site_url` is the address the handbook is published at. The canonical link
 # and the social-card image URLs of every page are built from it.
@@ -38,8 +39,8 @@ copyright: >-
 # is inherited from the organisation's own Pages site, so this repository needs
 # no CNAME file.
 #
-# A build that is published somewhere else sets the SITE_URL environment
-# variable instead: the Docs workflow sets it to the repository's own Pages
+# A build that knows its own address sets the SITE_URL environment variable
+# instead: the Docs workflow sets it to the repository's own Pages
 # address (so a fork is right without editing this file), and netlify.toml
 # sets it for pull request deploy previews. The default only applies when
 # SITE_URL is unset: a SITE_URL that is set but empty builds a site with no
