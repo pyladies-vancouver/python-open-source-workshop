@@ -36,7 +36,11 @@ copyright: >-
 # The default only applies when SITE_URL is unset: a SITE_URL that is set but
 # empty builds a site with no canonical link or card images, so never pass an
 # empty value.
-site_url: !ENV [SITE_URL, "https://pyladies-vancouver.github.io/python-open-source-workshop/"]
+#
+# The default is the PyLadies Vancouver domain, not pyladies-vancouver.github.io:
+# the organisation's GitHub Pages sites are served from its custom domain, and
+# the github.io address only redirects there.
+site_url: !ENV [SITE_URL, "https://vancouver.pyladies.com/python-open-source-workshop/"]
 repo_url: https://github.com/pyladies-vancouver/python-open-source-workshop
 repo_name: python-open-source-workshop
 
