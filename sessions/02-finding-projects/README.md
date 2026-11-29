@@ -17,9 +17,9 @@ grounds:
 - **Projects you already use.** The best contributions scratch your own itch.
   Which libraries do you `import` most? Start there.
 - **GitHub issue search** with beginner labels:
-  - `label:"good first issue" language:python`
-  - `label:"help wanted" language:python`
-  - `label:"documentation" language:python`
+    - `label:"good first issue" language:python`
+    - `label:"help wanted" language:python`
+    - `label:"documentation" language:python`
 - **Curated lists:** "good first issue" aggregators, `up-for-grabs`,
   and event-driven drives like Hacktoberfest (mind the quality-not-quantity rules).
 - **Your community:** PyLadies, local user groups, and project Discord/Zulip/

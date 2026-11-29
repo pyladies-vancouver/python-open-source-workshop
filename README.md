@@ -134,17 +134,17 @@ source directory.
 to a `gh-pages` branch on every push to `main`. One-time setup after you push:
 
 1. If you run this workshop under your own GitHub org or username:
-   - In `mkdocs.yml`, set the default address inside the `!ENV` tag of
-     `site_url` to your own site's address (see the end of this section). It
-     is the PyLadies Vancouver domain, so it does not contain the org name and
-     a search for `pyladies-vancouver` will not find it.
-   - Replace `pyladies-vancouver` with your org or username everywhere else:
-     in `mkdocs.yml` (`repo_url` and the footer links), in the links to this
-     repository in this README, in the `upstream` URLs in Session 3, in the
-     links to repository files in Sessions 5 and 6, and in the project URLs in
-     `pyproject.toml`.
-   - Leave the attribution line under [License](#license) as it is: it
-     credits the original workshop.
+    - In `mkdocs.yml`, set the default address inside the `!ENV` tag of
+      `site_url` to your own site's address (given after these steps). It
+      is the PyLadies Vancouver domain, so it does not contain the org name and
+      a search for `pyladies-vancouver` will not find it.
+    - Replace `pyladies-vancouver` with your org or username everywhere else:
+      in `mkdocs.yml` (`repo_url` and the footer links), in the links to this
+      repository in this README, in the `upstream` URLs in Session 3, in the
+      links to repository files in Sessions 5 and 6, and in the project URLs in
+      `pyproject.toml`.
+    - Leave the attribution line under [License](#license) as it is: it
+      credits the original workshop.
 2. Push to `main` so the workflow runs once (or trigger it from the **Actions**
    tab).
 3. In **Settings → Pages**, set the source to **Deploy from a branch →
