@@ -12,7 +12,7 @@ request. Take them one at a time; ask for help the moment you're stuck.
 Run each command and check the output looks sensible:
 
 ```bash
-python --version      # expect Python 3.9 or higher
+python --version      # expect Python 3.10 or higher
 git --version         # expect any recent version
 ```
 

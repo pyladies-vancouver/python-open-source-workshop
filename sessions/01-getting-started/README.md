@@ -52,7 +52,7 @@ and [`../../CODE_OF_CONDUCT.md`](../../CODE_OF_CONDUCT.md) now and skim them.
 
 You need three things. We'll confirm each is working in the exercises:
 
-1. **Python 3.9+**: check with `python --version`
+1. **Python 3.10+**: check with `python --version`
 2. **git**: check with `git --version`
 3. **A GitHub account**: free at <https://github.com>
 

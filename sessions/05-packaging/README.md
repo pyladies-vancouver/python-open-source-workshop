@@ -38,7 +38,7 @@ name = "firstpr"                  # the pip-install name
 version = "0.1.0"
 description = "..."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "MIT"
 dependencies = []                 # runtime deps go here
 

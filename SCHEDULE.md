@@ -38,7 +38,7 @@ welcome + wrap 35 min · **workshop day ≈ 6h10 (09:00–16:30).**
 - **Buffer built in.** Sessions 3, 5, 6 get 60 min because setup friction
   (auth, tokens, first-time git) tends to land there. If a room moves fast,
   spend the slack on the stretch goals in each `exercises.md`.
-- **Pre-work saves time.** Ask participants to install Python 3.9+, git, and
+- **Pre-work saves time.** Ask participants to install Python 3.10+, git, and
   create a GitHub account beforehand (see README "Setup"). Keep the 09:00 block
   for catching whoever couldn't.
 - **Accessibility & pace.** Checkpoints let faster folks help neighbours or

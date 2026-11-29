@@ -49,7 +49,7 @@ jobs:                     # WHAT it runs (jobs run in parallel)
       - uses: actions/checkout@v4        # get the code
       - uses: actions/setup-python@v5     # install Python
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - run: python -m pip install ruff
       - run: ruff check .                 # fail the job if lint fails
 
@@ -57,7 +57,7 @@ jobs:                     # WHAT it runs (jobs run in parallel)
     runs-on: ubuntu-latest
     strategy:
       matrix:                             # run the SAME steps for each version
-        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

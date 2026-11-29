@@ -7,7 +7,7 @@ name = "firstpr"
 version = "0.1.0"
 description = "A tiny practice library for the Python Open Source Workshop."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "MIT"
 keywords = ["workshop", "open-source", "teaching", "contributing"]
 authors = [{ name = "Workshop Participants" }]

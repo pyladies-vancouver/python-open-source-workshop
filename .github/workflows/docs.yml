@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
       # The social plugin renders the link-preview cards with CairoSVG, which
       # needs the Cairo system library at build time.
