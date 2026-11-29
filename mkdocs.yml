@@ -39,7 +39,8 @@ copyright: >-
 #
 # The default is the PyLadies Vancouver domain, not pyladies-vancouver.github.io:
 # the organisation's GitHub Pages sites are served from its custom domain, and
-# the github.io address only redirects there.
+# the github.io address only redirects there. The domain is inherited from the
+# organisation's own Pages site, so this repository needs no CNAME file.
 site_url: !ENV [SITE_URL, "https://vancouver.pyladies.com/python-open-source-workshop/"]
 repo_url: https://github.com/pyladies-vancouver/python-open-source-workshop
 repo_name: python-open-source-workshop
