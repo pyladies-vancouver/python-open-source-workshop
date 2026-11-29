@@ -12,3 +12,6 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
+        # mkdocs.yml uses MkDocs' !ENV tag, which a strict YAML check rejects.
+        # --unsafe only checks the syntax and accepts custom tags.
+        args: [--unsafe]
