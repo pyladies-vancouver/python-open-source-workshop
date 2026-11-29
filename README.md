@@ -142,18 +142,17 @@ to a `gh-pages` branch on every push to `main`. One-time setup after you push:
     - Leave the attribution line under [License](#license) as it is: it
       credits the original workshop.
 2. Push to `main` so the workflow runs once (or trigger it from the **Actions**
-   tab).
+   tab). Pages is not on yet, so this first build assumes the usual address,
+   `https://YOUR-ORG.github.io/python-open-source-workshop/`.
 3. In **Settings → Pages**, set the source to **Deploy from a branch →
-   `gh-pages` / (root)**. The same page then shows your handbook's address. It
-   is usually `https://YOUR-ORG.github.io/python-open-source-workshop/`, but
-   it is on your own domain if your org or account has a custom Pages domain.
-4. Run the workflow once more from the **Actions** tab. It reads that address
-   from the Pages settings and builds every page's canonical link and
-   link-preview card with it, which the first run could not do because Pages
-   was not on yet.
+   `gh-pages` / (root)**. The same page then shows your handbook's address.
+4. If that address is not the `github.io` one from step 2 (your org or account
+   has a custom Pages domain), run the workflow once more from the **Actions**
+   tab. From now on it reads the address from the Pages settings and builds
+   every page's canonical link and link-preview card with it.
 5. In `mkdocs.yml`, set the default address inside the `!ENV` tag of
-   `site_url` to that same address. The workflow does not need it, but local
-   builds and Netlify's build of `main` use the default. The default that
+   `site_url` to your handbook's address. The workflow does not need it, but
+   local builds and Netlify's build of `main` use the default. The default that
    ships in this repository does not contain the org name, which is why step 1
    did not change it.
 
