@@ -9,9 +9,11 @@ on:
 
 # The default token is read-only in many repos. `mkdocs gh-deploy` pushes a
 # commit to the gh-pages branch, so this job needs write access to contents.
+# It also reads the repository's Pages settings to learn the site's address.
 # Nothing else, which is why it is spelled out rather than left to defaults.
 permissions:
   contents: write
+  pages: read
 
 # Two pushes to main in quick succession would otherwise race to force-push
 # gh-pages. Queue them instead of cancelling: every commit gets published.
@@ -36,6 +38,61 @@ jobs:
 
       - name: Install the site dependencies
         run: python -m pip install -e ".[site]"
+
+      # Canonical links and social-card image URLs are built from the site's
+      # address. Asking GitHub for this repository's Pages address, instead of
+      # relying on the default in mkdocs.yml, means a fork publishes with its
+      # own address and a custom domain is picked up without any editing.
+      #
+      # Three outcomes:
+      #   - GitHub returns the address: use it.
+      #   - Pages is not enabled yet (a fork's very first run): use the
+      #     address the site will get by default, OWNER.github.io/REPO, so even
+      #     that first deploy never points at someone else's site. (A repository
+      #     that is itself named OWNER.github.io is served from the root, not
+      #     from that address; enabling Pages and re-running corrects it.)
+      #   - Anything else (an outage, a rate limit, a token without access):
+      #     retry, then fail. Publishing with a guessed address would be worse
+      #     than not publishing, and the next run puts it right.
+      - name: Find the site's published address
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          owner=$(echo "${GITHUB_REPOSITORY%%/*}" | tr '[:upper:]' '[:lower:]')
+          default_address="https://$owner.github.io/${GITHUB_REPOSITORY#*/}/"
+
+          url=""
+          for attempt in 1 2 3; do
+            # On an HTTP error gh prints the error body and exits non-zero.
+            if answer=$(gh api "repos/$GITHUB_REPOSITORY/pages" 2>/dev/null); then
+              url=$(printf '%s' "$answer" | jq -r '.html_url // empty' || true)
+              break
+            fi
+            status=$(printf '%s' "$answer" | jq -r '.status // empty' 2>/dev/null || true)
+            # GitHub also answers 404 to a token that may not read the Pages
+            # settings, so "not enabled" is confirmed from the repository
+            # itself before the default address is used.
+            if [ "$status" = "404" ] \
+                && [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages 2>/dev/null || true)" = "false" ]; then
+              echo "::warning::Pages is not enabled for this repository yet, so the site is built for $default_address. Enable Pages; if its settings then show a different address, run this workflow again."
+              url="$default_address"
+              break
+            fi
+            echo "Attempt $attempt: could not read the Pages settings (status: ${status:-none})."
+            if [ "$attempt" -lt 3 ]; then sleep 5; fi
+          done
+
+          # The address is http:// when a custom domain does not enforce HTTPS,
+          # for example while its certificate is still being issued.
+          case "$url" in
+            http://* | https://*) ;;
+            *)
+              echo "::error::Could not read this repository's Pages address, so the site was not published. Run the workflow again."
+              exit 1
+              ;;
+          esac
+          echo "Publishing for $url"
+          echo "SITE_URL=$url" >> "$GITHUB_ENV"
 
       # gh-deploy writes a real commit, so git needs an author to attribute
       # it to. This is the standard identity for GitHub Actions itself.

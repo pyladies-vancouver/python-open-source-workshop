@@ -27,16 +27,25 @@ copyright: >-
   curriculum <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>,
   code <a href="https://github.com/pyladies-vancouver/python-open-source-workshop/blob/main/LICENSE">MIT</a>
 
-# Update these to your GitHub org/user once the repo is pushed.
+# If you run this workshop under your own org, see "Deploying to GitHub Pages"
+# in the README for what to change here.
 #
-# `site_url` defaults to the GitHub Pages address, the handbook's home. A build
-# that is served somewhere else sets the SITE_URL environment variable instead
-# (netlify.toml does, for pull request deploy previews), so the canonical link
-# and the social-card image URLs point at the address the page is served from.
-# The default only applies when SITE_URL is unset: a SITE_URL that is set but
-# empty builds a site with no canonical link or card images, so never pass an
-# empty value.
-site_url: !ENV [SITE_URL, "https://pyladies-vancouver.github.io/python-open-source-workshop/"]
+# `site_url` is the address the handbook is published at. The canonical link
+# and the social-card image URLs of every page are built from it.
+#
+# The default below is the handbook's home on the organisation's custom domain,
+# not the organisation's github.io address: its GitHub Pages sites are served
+# from that domain, and the github.io address only redirects there. The domain
+# is inherited from the organisation's own Pages site, so this repository needs
+# no CNAME file.
+#
+# A build that knows its own address sets the SITE_URL environment variable
+# instead: the Docs workflow sets it to the repository's own Pages
+# address (so a fork is right without editing this file), and netlify.toml
+# sets it for pull request deploy previews. The default only applies when
+# SITE_URL is unset: a SITE_URL that is set but empty builds a site with no
+# canonical link or card images, so never pass an empty value.
+site_url: !ENV [SITE_URL, "https://vancouver.pyladies.com/python-open-source-workshop/"]
 repo_url: https://github.com/pyladies-vancouver/python-open-source-workshop
 repo_name: python-open-source-workshop
 

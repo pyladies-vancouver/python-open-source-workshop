@@ -17,8 +17,8 @@ and "something anyone in the world can `pip install`".
 Key ideas:
 
 - **Distributions** are the shippable artifacts:
-  - a **wheel** (`.whl`): a pre-built, fast-to-install format
-  - an **sdist** (`.tar.gz`): the source, built on the user's machine if needed
+    - a **wheel** (`.whl`): a pre-built, fast-to-install format
+    - an **sdist** (`.tar.gz`): the source, built on the user's machine if needed
 - **PyPI** (the Python Package Index) is where public packages live.
 - **TestPyPI** is a separate sandbox copy of PyPI for practising: we'll use it
   so nobody accidentally publishes to the real index.
