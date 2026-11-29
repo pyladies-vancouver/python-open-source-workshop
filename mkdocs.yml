@@ -72,8 +72,24 @@ theme:
 extra_css:
   - site-assets/pyladies.css
 
+# Titles each page from its first heading, for the browser tab and the social
+# card, while the sidebar keeps the short labels from `nav` below.
+hooks:
+  - scripts/site_hooks.py
+
 plugins:
   - search
+  # Adds Open Graph / Twitter meta tags to every page and generates a preview
+  # card image per page, so links shared in chat and social apps unfurl nicely.
+  # Needs the imaging extras (`mkdocs-material[imaging]`, already in the `site`
+  # extra) and the Cairo system library: `brew install cairo` on macOS,
+  # `apt-get install libcairo2` on Debian/Ubuntu.
+  - social:
+      # The palette above is `custom`, so the plugin cannot read the brand
+      # colours from it. These match --plv-pink in site-assets/pyladies.css.
+      cards_layout_options:
+        background_color: "#fa023c"
+        color: "#ffffff"
 
 markdown_extensions:
   - admonition

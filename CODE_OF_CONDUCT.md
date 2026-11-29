@@ -4,8 +4,8 @@
 
 We want this workshop and repository to be a welcoming, harassment-free
 experience for everyone, regardless of experience level or background. Learning
-in public — asking "beginner" questions, making mistakes on branches, getting
-things wrong the first time — is exactly what this space is for.
+in public, asking "beginner" questions, making mistakes on branches, getting
+things wrong the first time, is exactly what this space is for.
 
 ## Our standards
 
@@ -21,7 +21,7 @@ discrimination.
 
 ## Scope and enforcement
 
-This Code of Conduct applies in all workshop spaces — the repository, chat, and
+This Code of Conduct applies in all workshop spaces: the repository, chat, and
 the room. If you experience or witness unacceptable behaviour, contact the
 facilitators. All reports will be handled discreetly.
 

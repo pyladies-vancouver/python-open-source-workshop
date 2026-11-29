@@ -1,4 +1,6 @@
-# Session 6 — CI/CD
+# Session 6: CI/CD
+
+[🏠 Workshop home](../../README.md) · [All sessions](../README.md) · [Session 6 exercises](exercises.md)
 
 **Duration:** ~60 min · **Format:** read-the-pipeline + break-and-fix lab
 **Goal:** understand what CI does, read this repo's GitHub Actions workflow line
@@ -10,7 +12,7 @@ by line, extend it, and fix a failing check on a pull request.
 
 **Continuous Integration (CI)** means: every time someone pushes code or opens a
 pull request, a fresh machine automatically checks out the change and runs your
-tests, linters, and other checks. It's the project's immune system — it catches
+tests, linters, and other checks. It's the project's immune system: it catches
 problems *before* a human reviewer has to.
 
 **Continuous Delivery/Deployment (CD)** extends that to automatically publishing
@@ -23,7 +25,7 @@ Why contributors care:
   closely until it's green.
 - CI runs your change on **Python versions and operating systems you don't have**,
   catching "works on my machine" bugs.
-- Reading a **CI failure log** is a core contributor skill — it tells you exactly
+- Reading a **CI failure log** is a core contributor skill: it tells you exactly
   what broke.
 
 ## 2. Reading this repo's pipeline (15 min)
@@ -81,7 +83,7 @@ Vocabulary that unlocks the whole file:
 
 When CI fails, click the **Details** link next to the failed check on the PR.
 You'll land in the logs; the failed step is expanded and highlighted. The trick
-is to scroll to the **first** error, not the last — later errors are often just
+is to scroll to the **first** error, not the last: later errors are often just
 fallout. A failing `pytest` step shows you the exact assertion that failed, the
 same output you'd see locally.
 
@@ -110,7 +112,11 @@ Now: extend the pipeline and fix a failing check in [`exercises.md`](exercises.m
 
 ### Key terms from this session
 
-- **CI / CD** — automatic checks on every change / automatic release when they pass
-- **workflow / job / step / action / matrix / runner** — the Actions building blocks
-- **the red X** — read the first error in the log, reproduce it locally
-- **pre-commit** — local hooks that catch issues before CI does
+- **CI / CD**: automatic checks on every change / automatic release when they pass
+- **workflow / job / step / action / matrix / runner**: the Actions building blocks
+- **the red X**: read the first error in the log, reproduce it locally
+- **pre-commit**: local hooks that catch issues before CI does
+
+---
+
+[← Session 5 exercises](../05-packaging/exercises.md) · [🏠 Workshop home](../../README.md) · [Session 6 exercises →](exercises.md)

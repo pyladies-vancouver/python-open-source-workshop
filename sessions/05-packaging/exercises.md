@@ -1,10 +1,12 @@
-# Session 5 — Exercises
+# Session 5: Exercises
+
+[🏠 Workshop home](../../README.md) · [All sessions](../README.md) · [Session 5 material](README.md)
 
 Goal: build real distribution files and publish a package to TestPyPI.
 
 ---
 
-## Exercise 5.1 — Read the metadata 🔎
+## Exercise 5.1: Read the metadata 🔎
 
 From `pyproject.toml`, answer:
 
@@ -17,7 +19,7 @@ From `pyproject.toml`, answer:
 
 ---
 
-## Exercise 5.2 — Build the distributions 📦
+## Exercise 5.2: Build the distributions 📦
 
 ```bash
 python -m pip install build
@@ -31,7 +33,7 @@ You should see two files: a `.whl` (wheel) and a `.tar.gz` (sdist).
 
 ---
 
-## Exercise 5.3 — Inspect what's inside a wheel 🧐
+## Exercise 5.3: Inspect what's inside a wheel 🧐
 
 A wheel is just a zip file. Peek inside:
 
@@ -39,14 +41,14 @@ A wheel is just a zip file. Peek inside:
 python -m zipfile -l dist/firstpr-0.1.0-py3-none-any.whl
 ```
 
-Notice it contains your package modules and a metadata folder — the description,
+Notice it contains your package modules and a metadata folder: the description,
 version, and dependencies you wrote in `pyproject.toml`.
 
 **Checkpoint:** you can see your modules listed inside the built wheel.
 
 ---
 
-## Exercise 5.4 — Rename for TestPyPI 🏷️
+## Exercise 5.4: Rename for TestPyPI 🏷️
 
 TestPyPI names must be unique. In `pyproject.toml`, change:
 
@@ -71,7 +73,7 @@ python -m build
 
 ---
 
-## Exercise 5.5 — Publish to TestPyPI 🚀
+## Exercise 5.5: Publish to TestPyPI 🚀
 
 1. Create a free account at <https://test.pypi.org/account/register/>.
 2. Create an **API token** at <https://test.pypi.org/manage/account/token/>.
@@ -98,9 +100,13 @@ installed it by name. You've now shipped software. 🎉
 
 ---
 
-## Stretch goal 5.6 — Add a runtime dependency 🧩
+## Stretch goal 5.6: Add a runtime dependency 🧩
 
 Add a small dependency (say `rich`) to `dependencies` in `pyproject.toml`, use
 it in a new function, reinstall with `pip install -e .`, and confirm pip pulls
-the dependency in automatically. Then remove it — this teaches you how
+the dependency in automatically. Then remove it: this teaches you how
 `dependencies` actually drives installation.
+
+---
+
+[← Session 5 material](README.md) · [🏠 Workshop home](../../README.md) · [Session 6 →](../06-ci-cd/README.md)

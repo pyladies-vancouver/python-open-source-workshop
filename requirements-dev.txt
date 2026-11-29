@@ -8,5 +8,5 @@ sphinx>=7.0
 myst-parser>=2.0
 pre-commit>=3.0
 # MkDocs handbook site (Session: published site / GitHub Pages)
-mkdocs-material>=9.5
+mkdocs-material[imaging]>=9.5
 mkdocs-same-dir>=0.1.3

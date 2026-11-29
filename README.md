@@ -4,7 +4,7 @@ A hands-on, ~6-hour workshop that takes you from "I've never contributed to open
 source" to "I've opened a real pull request, updated docs, built a package, and
 watched CI run on my change."
 
-Everything happens on **one small repository — this one.** It ships as a tiny,
+Everything happens on **one small repository: this one.** It ships as a tiny,
 working Python package called `firstpr`, complete with tests, documentation,
 packaging metadata, and continuous integration. You'll practice the *entire*
 contribution lifecycle on it, safely, before taking those skills to any project
@@ -22,7 +22,7 @@ assumed.
 ## What you'll be able to do by the end
 
 - Find beginner-friendly projects and issues, and read a repository confidently
-- Fork, clone, branch, commit, push, and open a pull request — and update it after review
+- Fork, clone, branch, commit, push, and open a pull request, and update it after review
 - Improve documentation and build the docs locally
 - Turn code into an installable package and publish it to TestPyPI
 - Read and extend a GitHub Actions CI pipeline, and fix a failing check
@@ -62,7 +62,7 @@ pytest            # tests should pass
 ruff check .      # linter should be clean
 ```
 
-If that all runs, you're ready. If not, bring the error to session 1 — debugging
+If that all runs, you're ready. If not, bring the error to session 1: debugging
 setup together is part of the fun.
 
 ## Repository map
@@ -91,7 +91,7 @@ python-open-source-workshop/
 
 The whole curriculum is also published as a searchable website using
 [MkDocs](https://www.mkdocs.org/) with the Material theme. The site reads the
-same Markdown files you see in the repo — nothing is duplicated — so the repo
+same Markdown files you see in the repo, with nothing duplicated, so the repo
 and the site never drift apart.
 
 Preview or build it locally:

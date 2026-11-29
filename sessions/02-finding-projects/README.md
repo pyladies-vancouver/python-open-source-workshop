@@ -1,4 +1,6 @@
-# Session 2 — Finding projects & reading a repo
+# Session 2: Finding projects & reading a repo
+
+[🏠 Workshop home](../../README.md) · [All sessions](../README.md) · [Session 2 exercises](exercises.md)
 
 **Duration:** ~50 min · **Format:** demo + guided hunting/triage
 **Goal:** be able to find a beginner-friendly project and issue, and read an
@@ -37,7 +39,7 @@ Before you touch code, make sure you understand the task. A good issue to pick:
 - You can **reproduce** or at least understand
 
 **Etiquette:** comment to say you'd like to work on it (e.g. "I'd like to try
-this — is it still available?") and *then* start. Don't disappear after
+this: is it still available?") and *then* start. Don't disappear after
 claiming; if life happens, say so and un-claim.
 
 ## 3. The anatomy of a Python repository (15 min)
@@ -47,14 +49,14 @@ repo as the example:
 
 ```
 python-open-source-workshop/
-├── README.md              # start here — what & why
+├── README.md              # start here: what & why
 ├── CONTRIBUTING.md        # how to contribute
 ├── pyproject.toml         # project metadata, dependencies, tool config
 ├── src/firstpr/           # the actual package code
 │   ├── __init__.py        # what the package exports + version
 │   ├── greetings.py
 │   └── textutils.py
-├── tests/                 # the test suite — mirrors the source layout
+├── tests/                 # the test suite, mirrors the source layout
 ├── docs/                  # documentation source
 └── .github/workflows/     # CI: what runs automatically on every PR
 ```
@@ -78,7 +80,7 @@ Reading strategy for an unfamiliar repo:
 Once you've picked an issue, write yourself a two-line plan before coding:
 
 1. *Which file(s)* will I change?
-2. *How will I know it worked* — which test proves it?
+2. *How will I know it worked*: which test proves it?
 
 That habit alone will make your PRs cleaner than most.
 
@@ -86,7 +88,11 @@ Now go hunting in [`exercises.md`](exercises.md).
 
 ### Key terms from this session
 
-- **`good first issue` / `help wanted`** — beginner-friendly labels
-- **Claiming an issue** — commenting to signal you're working on it
-- **Repo anatomy** — README, metadata, `src/`, `tests/`, `.github/`
-- **Reproduce** — confirm a bug happens for you before fixing it
+- **`good first issue` / `help wanted`**: beginner-friendly labels
+- **Claiming an issue**: commenting to signal you're working on it
+- **Repo anatomy**: README, metadata, `src/`, `tests/`, `.github/`
+- **Reproduce**: confirm a bug happens for you before fixing it
+
+---
+
+[← Session 1 exercises](../01-getting-started/exercises.md) · [🏠 Workshop home](../../README.md) · [Session 2 exercises →](exercises.md)
