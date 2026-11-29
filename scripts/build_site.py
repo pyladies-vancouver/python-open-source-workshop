@@ -66,7 +66,9 @@ def mkdocs_env() -> dict[str, str]:
     system library by name. On macOS, Homebrew installs it somewhere the
     dynamic loader does not search by default, so the lookup fails even after
     ``brew install cairo``. Pointing the loader's fallback path at Homebrew's
-    lib directory fixes that. An existing value is respected, not replaced.
+    lib directory fixes that. Setting the variable replaces the loader's
+    built-in fallback list, so ``/usr/lib`` is kept on the end. An existing
+    value is respected, not replaced.
     """
     env = os.environ.copy()
     if sys.platform == "darwin" and "DYLD_FALLBACK_LIBRARY_PATH" not in env:
@@ -76,7 +78,7 @@ def mkdocs_env() -> dict[str, str]:
             if Path(path).is_dir()
         ]
         if homebrew_libs:
-            env["DYLD_FALLBACK_LIBRARY_PATH"] = ":".join(homebrew_libs)
+            env["DYLD_FALLBACK_LIBRARY_PATH"] = ":".join([*homebrew_libs, "/usr/lib"])
     return env
 
 

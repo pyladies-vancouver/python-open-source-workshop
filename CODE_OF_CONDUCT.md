@@ -4,8 +4,8 @@
 
 We want this workshop and repository to be a welcoming, harassment-free
 experience for everyone, regardless of experience level or background. Learning
-in public, asking "beginner" questions, making mistakes on branches, getting
-things wrong the first time, is exactly what this space is for.
+in public is exactly what this space is for: asking "beginner" questions,
+making mistakes on branches, getting things wrong the first time.
 
 ## Our standards
 

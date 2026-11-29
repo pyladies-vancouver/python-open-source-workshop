@@ -14,8 +14,10 @@ from __future__ import annotations
 
 import re
 
-# The first "# Heading" line of a page.
-FIRST_HEADING = re.compile(r"^# +(.+?)\s*$", re.MULTILINE)
+# A "# Heading" that is the first non-blank line of the page. Anchoring to the
+# start keeps a "# comment" inside a later code block from being mistaken for
+# the title on a page that has no top-level heading.
+FIRST_HEADING = re.compile(r"\A\s*# +(.+?)[ \t]*$", re.MULTILINE)
 
 
 def on_page_markdown(markdown, *, page, config, files):
@@ -23,7 +25,8 @@ def on_page_markdown(markdown, *, page, config, files):
     # The home page is titled with the site name alone; leave it that way.
     if page.is_homepage or page.meta.get("title"):
         return markdown
-    match = FIRST_HEADING.search(markdown)
+    match = FIRST_HEADING.match(markdown)
     if match:
-        page.meta["title"] = match.group(1)
+        # Drop inline code and emphasis markers; the title is plain text.
+        page.meta["title"] = re.sub(r"[`*]", "", match.group(1))
     return markdown

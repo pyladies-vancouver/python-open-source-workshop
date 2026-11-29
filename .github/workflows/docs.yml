@@ -46,5 +46,7 @@ jobs:
 
       # build_site.py syncs site-src/ first, then passes gh-deploy through to
       # mkdocs, which builds and force-pushes the result to gh-pages.
+      # --strict turns warnings into errors. Without it, a missing Cairo only
+      # logs a warning and the site would publish without its preview cards.
       - name: Build and publish to gh-pages
-        run: python scripts/build_site.py gh-deploy --force
+        run: python scripts/build_site.py gh-deploy --force --strict

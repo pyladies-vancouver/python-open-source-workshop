@@ -39,7 +39,7 @@ Before you touch code, make sure you understand the task. A good issue to pick:
 - You can **reproduce** or at least understand
 
 **Etiquette:** comment to say you'd like to work on it (e.g. "I'd like to try
-this: is it still available?") and *then* start. Don't disappear after
+this. Is it still available?") and *then* start. Don't disappear after
 claiming; if life happens, say so and un-claim.
 
 ## 3. The anatomy of a Python repository (15 min)

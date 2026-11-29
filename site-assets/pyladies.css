@@ -92,8 +92,10 @@
 /* fontDisplay from the brand tokens, used for the site title in the header
  * only. Page headings (h1 to h3) stay in Inter: Quantico's squared, wide
  * letterforms were hard to read at heading sizes in running content, most
- * of all in headings with digits and punctuation. */
-.md-header__topic {
+ * of all in headings with digits and punctuation. `:first-child` is the
+ * site title; the second topic is the page title that slides in on scroll,
+ * which is a page heading and stays in Inter too. */
+.md-header__topic:first-child {
   font-family: Quantico, Inter, system-ui, sans-serif;
   letter-spacing: 0.01em;
 }

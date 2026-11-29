@@ -91,8 +91,8 @@ git push -u origin add-my-name
 
 Now open the pull request:
 
-5. Go to your fork on GitHub. A yellow banner offers **Compare & pull request**:
-   click it.
+5. Go to your fork on GitHub. A yellow banner offers **Compare & pull request**.
+   Click it.
 6. Give the PR a clear title, write one sentence of description, and click
    **Create pull request**.
 

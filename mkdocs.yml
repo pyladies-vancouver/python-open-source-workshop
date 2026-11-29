@@ -11,7 +11,7 @@
 # The repo-root files stay the single source of truth.
 #
 # Build/preview locally (this runs the copy for you):
-#     pip install mkdocs-material
+#     python -m pip install -e ".[site]"
 #     python scripts/build_site.py serve     # live preview at 127.0.0.1:8000
 #     python scripts/build_site.py build     # one-off build into ./site
 #

@@ -97,10 +97,15 @@ and the site never drift apart.
 Preview or build it locally:
 
 ```bash
-python -m pip install mkdocs-material
+python -m pip install -e ".[site]"
 python scripts/build_site.py serve     # live preview at http://127.0.0.1:8000
 python scripts/build_site.py build     # one-off build into ./site
 ```
+
+The link-preview cards need the Cairo system library: `brew install cairo` on
+macOS, `sudo apt-get install libcairo2` on Debian/Ubuntu. On macOS, build
+through `scripts/build_site.py` as shown above, not `mkdocs` directly: the
+script tells MkDocs where Homebrew put Cairo.
 
 The helper script copies the curriculum into a generated `site-src/` folder
 (git-ignored) and then runs MkDocs; this lets `README.md` and friends stay at
